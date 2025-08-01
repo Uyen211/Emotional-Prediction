@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feelify AI</title>
+
+  <!-- CSS & Fonts -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link href="https://fonts.cdnfonts.com/css/inside-out" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="app">
+    <nav>
+      <div class="logo">
+        <img src="{{ url_for('static', filename='imgs/logo.png') }}" alt="logo">
+      </div>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="#">About</a>
+          <div class="nav-tooltip">
+            <p>This website harnesses the power of modern Artificial Intelligence to interpret and analyze the emotional undertones in user-submitted text.</p>
+            <p>By leveraging state-of-the-art deep learning frameworks such as <strong>TensorFlow</strong> and <strong>Keras</strong>, we have trained a robust emotion classification model capable of identifying six fundamental emotions: <em>Sadness, Joy, Love, Anger, Fear</em>, and <em>Surprise</em>.</p>
+            <p>Users can input any sentence or paragraph in natural language, and the system will instantly process the content, perform deep emotion inference, and display the result as an elegant probability-based bar chart.</p>
+            <p>This project serves as a practical showcase of how machine learning can bridge the gap between data and emotion, offering insights into the emotional layers embedded in everyday communication.</p>
+            <p>Whether you're curious about your own words, analyzing feedback, or just exploring AI capabilities—this system offers a glimpse into how machines can understand the soul behind the sentence.</p>
+          </div>
+        </li>
+        <li class="nav-item">
+          <a href="#">Members</a> 
+          <div class="nav-tooltip">
+            <p>Nguyen Thi Phuong Thao - Frontend developer, and UX designer.</p>
+            <p>Nguyen Ha Phuong Uyen - Backend developer (Flask API & server logic), Data Scientist</p>
+            <p>Nguyen Van Thinh - Machine Learning Engineer</p>
+            <p>Nguyen Dinh Kha - Documentation Specialist</p>
+            <p>Phung Minh Anh - Documentation Specialist</p>
+            <p>Pham Thi Huyen Linh - Presentation Designer</p>
+            <p>Duong Hai Dang - Presentation Designer</p>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="main-layout">
+      <div class="container">
+        <h1>Emotion Analysis with AI</h1>
+        <p>This project leverages artificial intelligence to analyze text and accurately identify underlying emotions, with a particular focus on patterns commonly found in social media content.</p>
+
+        <form id="emotion-form">
+          <div class="form-box">
+            <textarea id="text-input" type="text" placeholder="Type or paste your text here..."></textarea>
+          </div>
+
+          <div class="choose">
+            <button type="button" onclick="analyzeText()">Analyze</button>
+          </div>
+        </form>
+
+        <footer>
+          <div class="item">
+            <img class="item-logo" src="{{ url_for('static', filename='imgs/samsung_logo.png') }}" alt="Samsung Logo">
+            <p>Samsung<br>Innovation<br>Campus</p>
+          </div>
+          <div class="item">
+            <img class="item-logo" src="{{ url_for('static', filename='imgs/kaggle-logo.png') }}" alt="Kaggle Logo">
+          </div>
+        </footer>
+      </div>
+
+      <div id="result" class="result"></div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
